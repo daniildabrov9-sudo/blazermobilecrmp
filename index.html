@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLAZER MOBILE — Погрузись в экшен</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --red: #ff0000;
+            --red-hover: #cc0000;
+            --black: #050505;
+            --card-bg: rgba(20, 20, 20, 0.9);
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        
+        body { 
+            background: var(--black); 
+            color: var(--white); 
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 0, 0, 0.2) 0%, transparent 60%);
+            z-index: -1;
+        }
+
+        header {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0; z-index: 1000;
+            border-bottom: 2px solid var(--red);
+        }
+
+        .logo { font-size: 26px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+        .logo span.r { color: var(--red); text-shadow: 0 0 15px rgba(255, 0, 0, 0.6); }
+
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: 700; font-size: 13px; transition: 0.3s; text-transform: uppercase; }
+        nav a:hover { color: var(--red); }
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(rgba(5, 5, 5, 0.5), rgba(5, 5, 5, 0.8)), 
+                        url('https://i.imgur.com/x0Z6S6L.png'); 
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 { font-size: clamp(45px, 12vw, 95px); font-weight: 900; line-height: 0.85; margin-bottom: 25px; animation: fadeInUp 0.8s ease; text-transform: uppercase; }
+        .hero p { max-width: 800px; font-size: 1.2rem; color: #ddd; margin-bottom: 45px; animation: fadeInUp 1s ease; line-height: 1.6; }
+
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; animation: fadeInUp 1.2s ease; }
+
+        .btn {
+            padding: 20px 45px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 900;
+            text-transform: uppercase;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+        }
+
+        .btn-main { background: var(--red); color: white; box-shadow: 0 10px 30px rgba(255, 0, 0, 0.4); }
+        .btn-main:hover { background: var(--red-hover); transform: translateY(-3px); box-shadow: 0 15px 45px rgba(255, 0, 0, 0.6); }
+
+        .btn-tg { background: #222; color: white; border: 1px solid #444; }
+        .btn-tg:hover { background: #0088cc; border-color: #0088cc; transform: translateY(-3px); }
+
+        section { padding: 80px 8%; }
+        .section-title { font-size: clamp(30px, 5vw, 45px); font-weight: 900; margin-bottom: 50px; text-align: center; text-transform: uppercase; }
+        .section-title span { color: var(--red); }
+
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .step-card { 
+            background: var(--card-bg); 
+            padding: 40px; 
+            border-radius: 20px; 
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+            position: relative;
+        }
+        .step-card:hover { border-color: var(--red); transform: translateY(-10px); background: rgba(30, 30, 30, 1); box-shadow: 0 10px 40px rgba(255,0,0,0.1); }
+        .step-card i { font-size: 45px; color: var(--red); margin-bottom: 25px; display: block; }
+        .step-card h3 { margin-bottom: 15px; font-size: 24px; text-transform: uppercase; color: var(--red); }
+        .step-card p { color: #bbb; font-size: 15px; line-height: 1.6; }
+
+        .specs { background: #0a0a0a; border-radius: 25px; padding: 40px; border: 1px solid #222; max-width: 900px; margin: 0 auto; }
+        .spec-item { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid #222; }
+        .spec-item:last-child { border: none; }
+        .spec-label { color: #888; font-weight: 600; text-transform: uppercase; font-size: 14px; }
+        .spec-value { color: var(--white); font-weight: 800; }
+
+        footer { padding: 80px 10%; background: #000; text-align: center; border-top: 2px solid var(--red); }
+        .social-links { margin-bottom: 30px; }
+        .social-links a { color: white; font-size: 28px; margin: 0 15px; transition: 0.3s; }
+        .social-links a:hover { color: var(--red); transform: scale(1.2); }
+        .copyright { color: #555; font-size: 14px; margin-top: 20px; line-height: 1.6; }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; flex-direction: column; gap: 15px; }
+            nav a { margin: 0 10px; font-size: 11px; }
+            .hero h1 { font-size: 50px; }
+            .hero p { font-size: 1rem; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <header>
+        <div class="logo"><span class="r">BLAZER</span> <span class="w">MOBILE</span></div>
+        <nav>
+            <a href="#about">О проекте</a>
+            <a href="#how-to">Как играть</a>
+            <a href="#specs">Критерии</a>
+            <a href="https://t.me/blackbonus_dev" target="_blank">Техподдержка</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1><span style="color:var(--red)">BLAZER</span> <br> MOBILE</h1>
+        <p>Добро пожаловать в самый амбициозный проект мобильной криминальной России. Мы объединили графику нового поколения, стабильный онлайн и уникальный игровой процесс. Твоя новая жизнь начинается с одной кнопки.</p>
+        <div class="btn-group">
+            <a href="https://docs.google.com/uc?export=download&id=1cjupMl2RVyjXmRVqcOrLn3jg2nGhQE1-" class="btn btn-main">
+                <i class="fas fa-download"></i> СКАЧАТЬ ЛАУНЧЕР
+            </a>
+            <a href="https://t.me/blackbonus_dev" target="_blank" class="btn btn-tg">
+                <i class="fab fa-telegram-plane"></i> НАШ ТЕЛЕГРАМ
+            </a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Особенности <span>Проекта</span></h2>
+        <div class="steps">
+            <div class="step-card">
+                <i class="fas fa-car-side"></i>
+                <h3>Уникальный автопарк</h3>
+                <p>Более 200 детализированных моделей машин: от отечественной классики до современных гиперкаров с детальным тюнингом.</p>
+            </div>
+            <div class="step-card">
+                <i class="fas fa-map-location-dot"></i>
+                <h3>Огромная карта</h3>
+                <p>Проработанные города, деревни и лесные массивы. Каждая локация наполнена уникальными работами и квестами.</p>
+            </div>
+            <div class="step-card">
+                <i class="fas fa-money-bill-trend-up"></i>
+                <h3>Экономика 2.0</h3>
+                <p>Честная система заработка. Работай таксистом, курьером или создай свою корпорацию и владей бизнесами по всей карте.</p>
+            </div>
+            <div class="step-card">
+                <i class="fas fa-burst"></i>
+                <h3>Захваты за территории</h3>
+                <p>Уникальная система каптов для банд и битвы за контейнеры. Докажи всем, что твой клан — самый сильный в городе.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-to" style="background: rgba(255,0,0,0.03);">
+        <h2 class="section-title">Как начать <span>играть</span></h2>
+        <div class="steps">
+            <div class="step-card">
+                <i class="fas fa-cloud-arrow-down"></i>
+                <h3>Загрузи APK</h3>
+                <p>Нажми кнопку «Скачать» на главной странице и дождись завершения загрузки лаунчера BLAZER.</p>
+            </div>
+            <div class="step-card">
+                <i class="fas fa-gears"></i>
+                <h3>Установи Кэш</h3>
+                <p>Запусти лаунчер и нажми «Играть». Приложение само скачает и распакует все необходимые игровые ресурсы.</p>
+            </div>
+            <div class="step-card">
+                <i class="fas fa-address-card"></i>
+                <h3>Создай Персонажа</h3>
+                <p>Введи свой уникальный Nick_Name (например, Ivan_Ivanov), выбери сервер и нажми кнопку входа.</p>
+            </div>
+            <div class="step-card">
+                <i class="fas fa-rocket"></i>
+                <h3>Вступай в игру</h3>
+                <p>Пройди начальную квестовую линию, получи свой первый бонус и начни строить свою империю!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="specs">
+        <h2 class="section-title">Критерии <span>устройства</span></h2>
+        <div class="specs">
+            <div class="spec-item"><span class="spec-label">Операционная система</span><span class="spec-value">Android 7.0 и выше</span></div>
+            <div class="spec-item"><span class="spec-label">Процессор (CPU)</span><span class="spec-value">8 ядер / 2.0 ГГц</span></div>
+            <div class="spec-item"><span class="spec-label">Оперативная память</span><span class="spec-value">4 ГБ (Рекомендуется 6 ГБ)</span></div>
+            <div class="spec-item"><span class="spec-label">Свободное место</span><span class="spec-value">6 ГБ и более</span></div>
+            <div class="spec-item"><span class="spec-label">Тип связи</span><span class="spec-value">4G+ / Wi-Fi 5GHz</span></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://t.me/blackbonus_dev" target="_blank"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-vk"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p class="copyright">
+            <strong>&copy; 2026 BLAZER MOBILE PROJECT.</strong> <br>
+            Разработано командой BLAZER DEV. <br>
+            Мы не имеем отношения к Rockstar Games и Take-Two Interactive.
+        </p>
+    </footer>
+
+</body>
+</html>
+
